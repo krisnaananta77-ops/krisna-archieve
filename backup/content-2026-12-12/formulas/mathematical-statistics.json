@@ -1,0 +1,206 @@
+{
+  "formulas": [
+    {
+      "id": "mle-equation",
+      "name": "Maximum likelihood estimating equation",
+      "latex": "\\ell(\\theta) = \\sum_{i=1}^{n} \\ln f(x_i;\\theta), \\qquad \\frac{\\partial \\ell(\\theta)}{\\partial \\theta}\\bigg|_{\\theta=\\hat{\\theta}} = 0",
+      "meaning": "The maximum likelihood estimate is the value of $\\theta$ that makes the observed data most probable. In practice, set the derivative of the log-likelihood to zero and solve.",
+      "glossary": [
+        {
+          "symbol": "\\ell(\\theta)",
+          "meaning": "Log-likelihood function."
+        },
+        {
+          "symbol": "\\theta",
+          "meaning": "Unknown parameter."
+        },
+        {
+          "symbol": "\\hat{\\theta}",
+          "meaning": "Maximum likelihood estimate of theta."
+        },
+        {
+          "symbol": "n",
+          "meaning": "Sample size."
+        },
+        {
+          "symbol": "i",
+          "meaning": "Observation index, 1 to n."
+        },
+        {
+          "symbol": "x_i",
+          "meaning": "The i-th observed value."
+        },
+        {
+          "symbol": "f(x_i;\\theta)",
+          "meaning": "Density (or mass function) of one observation."
+        },
+        {
+          "symbol": "\\ln",
+          "meaning": "Natural logarithm."
+        },
+        {
+          "symbol": "\\partial",
+          "meaning": "Partial derivative symbol."
+        }
+      ],
+      "topic": "Maximum likelihood"
+    },
+    {
+      "id": "fisher-information",
+      "name": "Fisher information",
+      "latex": "I(\\theta) = E\\!\\left[\\left(\\frac{\\partial \\ln f(X;\\theta)}{\\partial \\theta}\\right)^{2}\\right] = -E\\!\\left[\\frac{\\partial^{2} \\ln f(X;\\theta)}{\\partial \\theta^{2}}\\right]",
+      "meaning": "Measures how much one observation tells you about $\\theta$. A sharper log-likelihood means more information. The two forms are equal under the usual regularity conditions.",
+      "glossary": [
+        {
+          "symbol": "I(\\theta)",
+          "meaning": "Fisher information in one observation."
+        },
+        {
+          "symbol": "\\theta",
+          "meaning": "Unknown parameter."
+        },
+        {
+          "symbol": "E[\\cdot]",
+          "meaning": "Expected value."
+        },
+        {
+          "symbol": "X",
+          "meaning": "One random observation."
+        },
+        {
+          "symbol": "f(X;\\theta)",
+          "meaning": "Density (or mass function) of X."
+        },
+        {
+          "symbol": "\\ln",
+          "meaning": "Natural logarithm."
+        },
+        {
+          "symbol": "\\partial",
+          "meaning": "Partial derivative symbol."
+        }
+      ],
+      "topic": "Maximum likelihood"
+    },
+    {
+      "id": "crlb",
+      "name": "Rao-Cramer lower bound",
+      "latex": "\\operatorname{Var}(\\hat{\\theta}) \\ge \\frac{1}{n\\, I(\\theta)}",
+      "meaning": "No unbiased estimator of $\\theta$ can have a variance smaller than this bound. An estimator that reaches it is called efficient.",
+      "glossary": [
+        {
+          "symbol": "\\operatorname{Var}(\\hat{\\theta})",
+          "meaning": "Variance of the estimator."
+        },
+        {
+          "symbol": "\\hat{\\theta}",
+          "meaning": "An unbiased estimator of theta."
+        },
+        {
+          "symbol": "n",
+          "meaning": "Sample size."
+        },
+        {
+          "symbol": "I(\\theta)",
+          "meaning": "Fisher information in one observation."
+        }
+      ],
+      "topic": "Maximum likelihood"
+    },
+    {
+      "id": "mle-asymptotic",
+      "name": "Asymptotic distribution of the MLE",
+      "latex": "\\sqrt{n}\\,\\bigl(\\hat{\\theta}-\\theta\\bigr) \\xrightarrow{D} N\\!\\left(0,\\ \\frac{1}{I(\\theta)}\\right)",
+      "meaning": "For large samples, the maximum likelihood estimator is close to normal, centred at the true $\\theta$, with variance reaching the Rao-Cramer bound.",
+      "glossary": [
+        {
+          "symbol": "\\hat{\\theta}",
+          "meaning": "Maximum likelihood estimator."
+        },
+        {
+          "symbol": "\\theta",
+          "meaning": "True parameter value."
+        },
+        {
+          "symbol": "n",
+          "meaning": "Sample size."
+        },
+        {
+          "symbol": "\\xrightarrow{D}",
+          "meaning": "Converges in distribution as n grows."
+        },
+        {
+          "symbol": "N(0, \\sigma^2)",
+          "meaning": "Normal distribution with mean 0 and variance sigma squared."
+        },
+        {
+          "symbol": "I(\\theta)",
+          "meaning": "Fisher information in one observation."
+        }
+      ],
+      "topic": "Maximum likelihood"
+    },
+    {
+      "id": "clt",
+      "name": "Central limit theorem",
+      "latex": "\\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}} \\xrightarrow{D} N(0,1)",
+      "meaning": "The average of many independent, identically distributed observations is approximately normal, whatever the shape of the original distribution (when it has finite variance).",
+      "glossary": [
+        {
+          "symbol": "\\bar{X}",
+          "meaning": "Sample mean of n observations."
+        },
+        {
+          "symbol": "\\mu",
+          "meaning": "Population mean."
+        },
+        {
+          "symbol": "\\sigma",
+          "meaning": "Population standard deviation."
+        },
+        {
+          "symbol": "n",
+          "meaning": "Sample size."
+        },
+        {
+          "symbol": "\\xrightarrow{D}",
+          "meaning": "Converges in distribution as n grows."
+        },
+        {
+          "symbol": "N(0,1)",
+          "meaning": "Standard normal distribution."
+        }
+      ],
+      "topic": "Limiting distributions"
+    },
+    {
+      "id": "ci-mean-t",
+      "name": "Confidence interval for a mean (unknown variance)",
+      "latex": "\\bar{x} \\pm t_{\\alpha/2,\\,n-1}\\,\\frac{s}{\\sqrt{n}}",
+      "meaning": "A $100(1-\\alpha)\\%$ confidence interval for the population mean of a normal sample when $\\sigma$ is unknown. The t quantile is used instead of the normal one to allow for estimating $\\sigma$.",
+      "glossary": [
+        {
+          "symbol": "\\bar{x}",
+          "meaning": "Observed sample mean."
+        },
+        {
+          "symbol": "t_{\\alpha/2,\\,n-1}",
+          "meaning": "Upper alpha/2 point of the t distribution with n - 1 degrees of freedom."
+        },
+        {
+          "symbol": "\\alpha",
+          "meaning": "Significance level; the interval has confidence 1 - alpha."
+        },
+        {
+          "symbol": "n",
+          "meaning": "Sample size."
+        },
+        {
+          "symbol": "s",
+          "meaning": "Sample standard deviation."
+        }
+      ],
+      "topic": "Elementary statistical inference"
+    }
+  ]
+}

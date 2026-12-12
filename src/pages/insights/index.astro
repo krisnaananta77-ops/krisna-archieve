@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/withBase';
+
+const insights = (await getCollection('insights')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id),
+);
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+<BaseLayout title="Insight Log | Krisna's study archive" description="Short insights from my study, newest first.">
+  <h1>Insight Log</h1>
+  {insights.length === 0 ? (
+    <p>No insights yet.</p>
+  ) : (
+    <ul class="plain-list">
+      {insights.map((i) => (
+        <li class="entry">
+          <p class="meta">
+            <time datetime={fmt(i.data.date)}>{fmt(i.data.date)}</time>
+            {i.data.tags.length > 0 && ` · ${i.data.tags.join(', ')}`}
+          </p>
+          <h2><a href={withBase(`insights/${i.id}/`)}>{i.data.title}</a></h2>
+          {i.data.summary && <p>{i.data.summary}</p>}
+        </li>
+      ))}
+    </ul>
+  )}
+</BaseLayout>
+
+<style>
+  .entry h2 { margin: var(--space-1) 0 var(--space-2); font-size: 1.25rem; }
+</style>

@@ -1,0 +1,24 @@
+{
+  "field": "Equity Research",
+  "order": 2,
+  "why": "TODO(Krisna): why you are interested in equity research",
+  "requiredSkills": [
+    "Financial statement analysis",
+    "Valuation (DCF and multiples)",
+    "Financial modelling in Excel",
+    "Industry and company research",
+    "Written reports and communication"
+  ],
+  "evidence": [
+    {
+      "label": "LSIP equity research report",
+      "projectRef": "lsip-equity-research"
+    }
+  ],
+  "gaps": [
+    "TODO(Krisna): your current gaps for equity research"
+  ],
+  "nextActions": [
+    "TODO(Krisna): next equity research action and date"
+  ]
+}

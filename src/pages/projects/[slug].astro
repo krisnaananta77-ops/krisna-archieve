@@ -1,0 +1,32 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/withBase';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const date = d.date.toISOString().slice(0, 10);
+---
+<BaseLayout title={`${d.title} | Krisna's study archive`} description={d.summary}>
+  <p class="backlink"><a href={withBase('projects/')}>All projects</a></p>
+  <h1>{d.title}</h1>
+  <p class="meta"><time datetime={date}>{date}</time></p>
+  <p>{d.summary}</p>
+  <p>Skills shown: {d.skills.join(', ')}</p>
+  {(d.links.pdf || d.links.repo || d.links.external) ? (
+    <p class="site-links">
+      {d.links.pdf && <a href={withBase(d.links.pdf)}>Read the report (PDF)</a>}
+      {d.links.repo && <a href={d.links.repo} rel="noopener">Source repository</a>}
+      {d.links.external && <a href={d.links.external} rel="noopener">External link</a>}
+    </p>
+  ) : (
+    <p>Files for this project are not public.</p>
+  )}
+  <div class="prose"><Content /></div>
+</BaseLayout>

@@ -1,0 +1,195 @@
+{
+  "formulas": [
+    {
+      "id": "apv-whole-life",
+      "name": "Whole life insurance APV",
+      "latex": "A_x = \\sum_{k=0}^{\\infty} v^{k+1}\\, {}_k p_x\\, q_{x+k}",
+      "meaning": "The expected present value of a benefit of 1 paid at the end of the year of death of a life aged $x$, with no end date. Each term is the discounted benefit for death in year $k+1$, weighted by the probability of that outcome.",
+      "glossary": [
+        {
+          "symbol": "A_x",
+          "meaning": "Actuarial present value of 1 paid at the end of the year of death of a life aged x."
+        },
+        {
+          "symbol": "k",
+          "meaning": "Number of complete years lived from age x before the year of death; the sum runs over k = 0, 1, 2, ..."
+        },
+        {
+          "symbol": "v",
+          "meaning": "One-year discount factor, v = 1/(1+i)."
+        },
+        {
+          "symbol": "{}_k p_x",
+          "meaning": "Probability that a life aged x survives at least k more years."
+        },
+        {
+          "symbol": "q_{x+k}",
+          "meaning": "Probability that a life aged x+k dies within one year."
+        },
+        {
+          "symbol": "i",
+          "meaning": "Effective annual interest rate."
+        }
+      ],
+      "topic": "Whole life insurance"
+    },
+    {
+      "id": "apv-term",
+      "name": "Term insurance APV",
+      "latex": "A^{1}_{x:\\overline{n}|} = \\sum_{k=0}^{n-1} v^{k+1}\\, {}_k p_x\\, q_{x+k}",
+      "meaning": "The expected present value of a benefit of 1 paid at the end of the year of death, but only if death happens within $n$ years. It is the whole life sum cut off after $n$ terms.",
+      "glossary": [
+        {
+          "symbol": "A^{1}_{x:\\overline{n}|}",
+          "meaning": "APV of an n-year term insurance of 1 on a life aged x, paid at the end of the year of death."
+        },
+        {
+          "symbol": "n",
+          "meaning": "Length of the term in years."
+        },
+        {
+          "symbol": "k",
+          "meaning": "Number of complete years lived before the year of death."
+        },
+        {
+          "symbol": "v",
+          "meaning": "One-year discount factor, v = 1/(1+i)."
+        },
+        {
+          "symbol": "{}_k p_x",
+          "meaning": "Probability that a life aged x survives at least k more years."
+        },
+        {
+          "symbol": "q_{x+k}",
+          "meaning": "Probability that a life aged x+k dies within one year."
+        },
+        {
+          "symbol": "i",
+          "meaning": "Effective annual interest rate."
+        }
+      ],
+      "topic": "Term insurance"
+    },
+    {
+      "id": "apv-pure-endowment",
+      "name": "Pure endowment APV",
+      "latex": "A_{x:\\overline{n}|}^{\\;1} = v^{n}\\, {}_n p_x",
+      "meaning": "The expected present value of a payment of 1 at the end of $n$ years, made only if the life aged $x$ is still alive then.",
+      "glossary": [
+        {
+          "symbol": "A_{x:\\overline{n}|}^{\\;1}",
+          "meaning": "APV of an n-year pure endowment of 1 on a life aged x."
+        },
+        {
+          "symbol": "v",
+          "meaning": "One-year discount factor, v = 1/(1+i)."
+        },
+        {
+          "symbol": "n",
+          "meaning": "Length of the term in years."
+        },
+        {
+          "symbol": "{}_n p_x",
+          "meaning": "Probability that a life aged x survives at least n years."
+        },
+        {
+          "symbol": "i",
+          "meaning": "Effective annual interest rate."
+        }
+      ],
+      "topic": "Endowment insurance"
+    },
+    {
+      "id": "apv-endowment",
+      "name": "Endowment insurance APV",
+      "latex": "A_{x:\\overline{n}|} = A^{1}_{x:\\overline{n}|} + A_{x:\\overline{n}|}^{\\;1}",
+      "meaning": "An endowment insurance pays 1 at the end of the year of death if that is within $n$ years, or 1 at the end of $n$ years if the life survives. So its APV is the term insurance APV plus the pure endowment APV.",
+      "glossary": [
+        {
+          "symbol": "A_{x:\\overline{n}|}",
+          "meaning": "APV of an n-year endowment insurance of 1 on a life aged x."
+        },
+        {
+          "symbol": "A^{1}_{x:\\overline{n}|}",
+          "meaning": "APV of the n-year term insurance of 1."
+        },
+        {
+          "symbol": "A_{x:\\overline{n}|}^{\\;1}",
+          "meaning": "APV of the n-year pure endowment of 1."
+        }
+      ],
+      "topic": "Endowment insurance"
+    },
+    {
+      "id": "annuity-due-whole-life",
+      "name": "Whole life annuity-due APV",
+      "latex": "\\ddot{a}_x = \\sum_{k=0}^{\\infty} v^{k}\\, {}_k p_x",
+      "meaning": "The expected present value of a payment of 1 at the start of each year for as long as the life aged $x$ survives. Each payment is discounted and weighted by the probability that the life is alive to receive it.",
+      "glossary": [
+        {
+          "symbol": "\\ddot{a}_x",
+          "meaning": "APV of a whole life annuity-due of 1 per year on a life aged x."
+        },
+        {
+          "symbol": "k",
+          "meaning": "Payment index: the payment at time k is made if the life survives k years."
+        },
+        {
+          "symbol": "v",
+          "meaning": "One-year discount factor, v = 1/(1+i)."
+        },
+        {
+          "symbol": "{}_k p_x",
+          "meaning": "Probability that a life aged x survives at least k more years."
+        },
+        {
+          "symbol": "i",
+          "meaning": "Effective annual interest rate."
+        }
+      ],
+      "topic": "Life annuities"
+    },
+    {
+      "id": "whole-life-annuity-relation",
+      "name": "Insurance and annuity-due relation",
+      "latex": "A_x = 1 - d\\,\\ddot{a}_x",
+      "meaning": "Links the whole life insurance APV to the whole life annuity-due APV, so one can be found from the other. The factor $d$ is the interest paid in advance.",
+      "glossary": [
+        {
+          "symbol": "A_x",
+          "meaning": "APV of the whole life insurance of 1, paid at the end of the year of death."
+        },
+        {
+          "symbol": "d",
+          "meaning": "Effective annual discount rate, d = i/(1+i) = 1 - v."
+        },
+        {
+          "symbol": "\\ddot{a}_x",
+          "meaning": "APV of the whole life annuity-due of 1 per year."
+        }
+      ],
+      "topic": "Life annuities"
+    },
+    {
+      "id": "equivalence-premium",
+      "name": "Annual equivalence premium (whole life)",
+      "latex": "P_x = \\frac{A_x}{\\ddot{a}_x}",
+      "meaning": "The level annual premium, paid at the start of each year while alive, that makes the APV of premiums equal to the APV of the whole life benefit. This is the equivalence principle.",
+      "glossary": [
+        {
+          "symbol": "P_x",
+          "meaning": "Level annual benefit premium for a whole life insurance of 1 on a life aged x."
+        },
+        {
+          "symbol": "A_x",
+          "meaning": "APV of the whole life insurance of 1."
+        },
+        {
+          "symbol": "\\ddot{a}_x",
+          "meaning": "APV of a whole life annuity-due of 1 per year, the premium payment stream."
+        }
+      ],
+      "topic": "Benefit premiums"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "field": "Life Insurance",
+  "order": 1,
+  "why": "TODO(Krisna): why you are interested in life insurance",
+  "requiredSkills": [
+    "Life contingencies and survival models",
+    "Premium and reserve calculation",
+    "Probability and statistics",
+    "Excel or R or Python",
+    "Actuarial exam progress (SOA or AAJI)"
+  ],
+  "evidence": [],
+  "gaps": [
+    "TODO(Krisna): your current gaps for life insurance"
+  ],
+  "nextActions": [
+    "TODO(Krisna): first life insurance evidence item and date"
+  ]
+}

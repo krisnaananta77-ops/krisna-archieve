@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/withBase';
+
+const projects = (await getCollection('projects')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<BaseLayout title="Projects | Krisna's study archive" description="Projects with files and the skills they show.">
+  <h1>Projects</h1>
+  <p>Work I can show, with the files.</p>
+  {projects.length === 0 ? (
+    <p>No projects added yet.</p>
+  ) : (
+    projects.map((pr) => (
+      <section class="entry" aria-labelledby={`${pr.id}-h`}>
+        <h2 id={`${pr.id}-h`}><a href={withBase(`projects/${pr.id}/`)}>{pr.data.title}</a></h2>
+        <p class="meta"><time datetime={pr.data.date.toISOString().slice(0, 10)}>{pr.data.date.toISOString().slice(0, 10)}</time></p>
+        <p>{pr.data.summary}</p>
+        <p>Skills shown: {pr.data.skills.join(', ')}</p>
+      </section>
+    ))
+  )}
+</BaseLayout>

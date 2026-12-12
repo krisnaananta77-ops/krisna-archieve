@@ -1,0 +1,194 @@
+{
+  "formulas": [
+    {
+      "id": "lev",
+      "name": "Limited expected value",
+      "latex": "E[X \\wedge d] = \\int_{0}^{d} S(x)\\,dx",
+      "meaning": "The average of the loss after capping it at $d$. For a non-negative loss, it equals the area under the survival function from 0 to $d$.",
+      "glossary": [
+        {
+          "symbol": "X",
+          "meaning": "Loss random variable, non-negative."
+        },
+        {
+          "symbol": "X \\wedge d",
+          "meaning": "The smaller of X and d, that is min(X, d)."
+        },
+        {
+          "symbol": "d",
+          "meaning": "The limit (cap) on the loss."
+        },
+        {
+          "symbol": "E[\\cdot]",
+          "meaning": "Expected value."
+        },
+        {
+          "symbol": "S(x)",
+          "meaning": "Survival function, S(x) = P(X > x)."
+        }
+      ],
+      "topic": "Coverage modifications"
+    },
+    {
+      "id": "ordinary-deductible-per-loss",
+      "name": "Ordinary deductible, mean payment per loss",
+      "latex": "E[(X-d)_{+}] = E[X] - E[X \\wedge d]",
+      "meaning": "The average amount the insurer pays per loss when the policy has an ordinary deductible $d$. Losses below $d$ pay 0, and larger losses pay the excess over $d$.",
+      "glossary": [
+        {
+          "symbol": "(X-d)_{+}",
+          "meaning": "Payment per loss: X - d if X > d, and 0 otherwise."
+        },
+        {
+          "symbol": "X",
+          "meaning": "Loss random variable."
+        },
+        {
+          "symbol": "d",
+          "meaning": "The ordinary deductible."
+        },
+        {
+          "symbol": "E[X]",
+          "meaning": "Expected loss with no deductible."
+        },
+        {
+          "symbol": "E[X \\wedge d]",
+          "meaning": "Limited expected value at d."
+        }
+      ],
+      "topic": "Coverage modifications"
+    },
+    {
+      "id": "mean-excess",
+      "name": "Mean excess loss (mean payment per payment)",
+      "latex": "e(d) = E[X-d \\mid X>d] = \\frac{E[X]-E[X \\wedge d]}{S(d)}",
+      "meaning": "The average payment given that a payment is actually made, that is, given the loss exceeds the deductible $d$. It is the payment per loss divided by the probability of a payment.",
+      "glossary": [
+        {
+          "symbol": "e(d)",
+          "meaning": "Mean excess loss at d."
+        },
+        {
+          "symbol": "X",
+          "meaning": "Loss random variable."
+        },
+        {
+          "symbol": "d",
+          "meaning": "The ordinary deductible."
+        },
+        {
+          "symbol": "\\mid",
+          "meaning": "Read as \"given that\"."
+        },
+        {
+          "symbol": "S(d)",
+          "meaning": "Probability that the loss exceeds d."
+        },
+        {
+          "symbol": "E[X \\wedge d]",
+          "meaning": "Limited expected value at d."
+        },
+        {
+          "symbol": "E[X]",
+          "meaning": "Expected (mean) loss with no deductible or limit."
+        }
+      ],
+      "topic": "Coverage modifications"
+    },
+    {
+      "id": "coinsurance-deductible-limit",
+      "name": "Deductible, limit and coinsurance",
+      "latex": "E[Y^{L}] = \\alpha\\left(E[X \\wedge u] - E[X \\wedge d]\\right)",
+      "meaning": "The mean payment per loss when the insurer pays a share $\\alpha$ of the part of the loss between the deductible $d$ and the maximum covered loss $u$. This form assumes no inflation.",
+      "glossary": [
+        {
+          "symbol": "Y^{L}",
+          "meaning": "Payment per loss."
+        },
+        {
+          "symbol": "\\alpha",
+          "meaning": "Coinsurance factor, the insurer share between 0 and 1."
+        },
+        {
+          "symbol": "u",
+          "meaning": "Maximum covered loss, with u > d."
+        },
+        {
+          "symbol": "d",
+          "meaning": "Ordinary deductible."
+        },
+        {
+          "symbol": "E[X \\wedge u]",
+          "meaning": "Limited expected value at u."
+        },
+        {
+          "symbol": "E[X \\wedge d]",
+          "meaning": "Limited expected value at d."
+        },
+        {
+          "symbol": "X",
+          "meaning": "Ground-up loss amount, before deductible, limit or coinsurance."
+        }
+      ],
+      "topic": "Coverage modifications"
+    },
+    {
+      "id": "aggregate-mean-variance",
+      "name": "Aggregate loss mean and variance",
+      "latex": "E[S] = E[N]\\,E[X], \\qquad \\operatorname{Var}(S) = E[N]\\operatorname{Var}(X) + \\operatorname{Var}(N)\\,\\bigl(E[X]\\bigr)^{2}",
+      "meaning": "For total loss $S$ made of a random number $N$ of independent, identically distributed losses, the mean is the mean count times the mean loss. The variance adds the loss variability and the count variability.",
+      "glossary": [
+        {
+          "symbol": "S",
+          "meaning": "Aggregate loss, S = X_1 + ... + X_N."
+        },
+        {
+          "symbol": "N",
+          "meaning": "Number of losses (frequency)."
+        },
+        {
+          "symbol": "X",
+          "meaning": "Size of one loss (severity), independent of N."
+        },
+        {
+          "symbol": "E[\\cdot]",
+          "meaning": "Expected value."
+        },
+        {
+          "symbol": "\\operatorname{Var}(\\cdot)",
+          "meaning": "Variance."
+        }
+      ],
+      "topic": "Aggregate loss models"
+    },
+    {
+      "id": "ab0-recursion",
+      "name": "(a, b, 0) class recursion",
+      "latex": "p_k = \\left(a + \\frac{b}{k}\\right) p_{k-1}, \\qquad k = 1, 2, 3, \\dots",
+      "meaning": "A count distribution is in the $(a,b,0)$ class if each probability follows from the one before it by this rule. Poisson, binomial and negative binomial are the members.",
+      "glossary": [
+        {
+          "symbol": "p_k",
+          "meaning": "Probability that the count equals k."
+        },
+        {
+          "symbol": "p_{k-1}",
+          "meaning": "Probability that the count equals k - 1."
+        },
+        {
+          "symbol": "a",
+          "meaning": "Distribution parameter of the recursion; a = 0 for Poisson."
+        },
+        {
+          "symbol": "b",
+          "meaning": "Distribution parameter of the recursion; b = lambda for Poisson."
+        },
+        {
+          "symbol": "k",
+          "meaning": "Count value, starting at 1."
+        }
+      ],
+      "topic": "Frequency distributions"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/withBase';
+
+export async function getStaticPaths() {
+  const courses = await getCollection('courses');
+  const notes = await getCollection('notes');
+  const sheets = await getCollection('formulaSheets');
+  return courses.map((course) => ({
+    params: { slug: course.id },
+    props: {
+      course,
+      sheets: sheets
+        .filter((s) => s.data.course?.id === course.id)
+        .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title)),
+      notes: notes
+        .filter((n) => n.data.course.id === course.id)
+        .sort((a, b) => a.data.title.localeCompare(b.data.title)),
+    },
+  }));
+}
+const { course, notes, sheets } = Astro.props;
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+<BaseLayout title={`${course.data.title} | Krisna's study archive`} description={`Notes and topics for ${course.data.title}.`}>
+  <p class="backlink"><a href={withBase('courses/')}>All courses</a></p>
+  <h1>{course.data.title}</h1>
+  <dl class="facts">
+    <dt>Category</dt><dd>{course.data.category === 'actuarial' ? 'Actuarial' : 'Investment'}</dd>
+    {course.data.code && <><dt>Code</dt><dd>{course.data.code}</dd></>}
+    {course.data.semester && <><dt>Semester</dt><dd>{course.data.semester}</dd></>}
+    {course.data.textbook && <><dt>Textbook</dt><dd>{course.data.textbook.title}, {course.data.textbook.author}, {course.data.textbook.edition}</dd></>}
+  </dl>
+  <h2>Formula sheets</h2>
+  {sheets.length === 0 ? <p>No formula sheets yet.</p> : (
+    <ul class="plain-list sheet-courses">
+      {sheets.map((s) => (
+        <li><a href={withBase(s.data.pdf)}>{s.data.title}<span class="meta"> (PDF)</span></a></li>
+      ))}
+    </ul>
+  )}
+  <h2>Notes</h2>
+  {notes.length === 0 ? <p>No notes yet.</p> : (
+    <ul class="plain-list">
+      {notes.map((n) => (
+        <li>
+          <h3><a href={withBase(`notes/${n.id}/`)}>{n.data.title}</a></h3>
+          <p class="meta">Updated <time datetime={fmt(n.data.updated)}>{fmt(n.data.updated)}</time></p>
+          <p>{n.data.summary}</p>
+        </li>
+      ))}
+    </ul>
+  )}
+  <h2>Topics</h2>
+  {course.data.topics.length === 0 ? <p>No topics logged yet.</p> : (
+    <ul>{course.data.topics.map((t) => <li>{t}</li>)}</ul>
+  )}
+</BaseLayout>

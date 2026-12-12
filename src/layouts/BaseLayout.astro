@@ -1,0 +1,87 @@
+---
+import '@fontsource/stix-two-text/latin-400.css';
+import '@fontsource/stix-two-text/latin-600.css';
+import '@fontsource/public-sans/latin-400.css';
+import '@fontsource/public-sans/latin-600.css';
+import '../styles/global.css';
+import '../styles/print.css';
+import Nav from '../components/Nav.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { withBase } from '../utils/withBase';
+import { getCollection, getEntry } from 'astro:content';
+import katexCss from 'katex/dist/katex.min.css?url';
+
+interface Props {
+  title: string;
+  description: string;
+  math?: boolean;
+  showContactLinks?: boolean;
+}
+const { title, description, math = false, showContactLinks = true } = Astro.props;
+const profile = await getEntry('profile', 'profile');
+if (!profile) throw new Error('Missing profile entry: src/content/profile/profile.json');
+const { cvUrl, linkedinUrl } = profile.data;
+const stamps = [
+  ...(await getCollection('notes')).map((n) => n.data.updated.getTime()),
+  ...(await getCollection('projects')).map((p) => p.data.date.getTime()),
+  ...(await getCollection('insights')).map((i) => i.data.date.getTime()),
+];
+const lastUpdated = stamps.length ? new Date(Math.max(...stamps)).toISOString().slice(0, 10) : null;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F4F6F5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#13181D" media="(prefers-color-scheme: dark)" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+    {math && <link rel="stylesheet" href={katexCss} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="shell">
+        <div class="header-row">
+          <Nav />
+          <a class="site-name" href={withBase('')}>Krisna's study archive</a>
+          <ThemeToggle />
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="shell">
+        <slot />
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="shell">
+        <nav class="site-map" aria-label="Site map">
+          <ul class="site-links">
+            <li><a href={withBase('')}>Home</a></li>
+            <li><a href={withBase('courses/')}>Courses</a></li>
+            <li><a href={withBase('formulas/')}>Formula Sheets</a></li>
+            <li><a href={withBase('insights/')}>Insight Log</a></li>
+            <li><a href={withBase('careers/')}>Career Tracks</a></li>
+            <li><a href={withBase('projects/')}>Projects</a></li>
+          </ul>
+        </nav>
+        {lastUpdated && <p>Last updated <time datetime={lastUpdated}>{lastUpdated}</time></p>}
+        {showContactLinks && (
+          <p class="site-links">
+            <a href={withBase(cvUrl)}>CV</a>
+            {linkedinUrl && <a href={linkedinUrl}>LinkedIn</a>}
+          </p>
+        )}
+      </div>
+    </footer>
+  </body>
+</html>

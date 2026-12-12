@@ -1,0 +1,120 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/withBase';
+
+const profile = await getEntry('profile', 'profile');
+if (!profile) throw new Error('Missing profile entry: src/content/profile/profile.json');
+const p = profile.data;
+
+const notes = (await getCollection('notes'))
+  .sort((a, b) => b.data.updated.getTime() - a.data.updated.getTime() || a.id.localeCompare(b.id))
+  .slice(0, 5);
+
+const rows = await Promise.all(
+  notes.map(async (n) => {
+    const course = await getEntry(n.data.course);
+    if (!course) throw new Error(`Note "${n.id}" references missing course "${n.data.course.id}"`);
+    return {
+      date: n.data.updated.toISOString().slice(0, 10),
+      course: course.data.title,
+      topic: n.data.topic,
+      title: n.data.title,
+      href: withBase(`notes/${n.id}/`),
+    };
+  }),
+);
+
+const latest = (await getCollection('insights'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id))
+  .slice(0, 3);
+
+const featured = await Promise.all(
+  p.featured.map(async (f) => {
+    const entry = await getEntry(f.ref as never) as any;
+    if (!entry) throw new Error(`Featured ${f.type} "${f.ref.id}" in profile.json does not exist`);
+    if (f.type === 'project') {
+      return { title: entry.data.title, text: f.note ?? entry.data.summary, href: withBase(`projects/${entry.id}/`) };
+    }
+    if (f.type === 'course') {
+      return {
+        title: entry.data.title,
+        text: f.note ?? [entry.data.textbook ? `${entry.data.textbook.title}, ${entry.data.textbook.author}.` : '', entry.data.semester ?? ''].filter(Boolean).join(' '),
+        href: withBase(`courses/${entry.id}/`),
+      };
+    }
+    return { title: entry.data.field, text: f.note ?? entry.data.why, href: withBase(`careers/#${entry.id}`) };
+  }),
+);
+---
+<BaseLayout title={`${p.name}'s study archive`} description="Personal study archive for actuarial science." showContactLinks={false}>
+  <h1>{p.name}</h1>
+  {p.role && <p class="role">{p.role}</p>}
+  <p class="lead">{p.bio}</p>
+  <p>Current semester: {p.currentSemester}</p>
+  <p class="site-links">
+    <a href={withBase(p.cvUrl)}>CV</a>
+    {p.linkedinUrl && <a href={p.linkedinUrl}>LinkedIn</a>}
+  </p>
+
+  {featured.length > 0 && (
+    <>
+      <h2>Selected work</h2>
+      <ul class="plain-list">
+        {featured.map((f) => (
+          <li>
+            <a href={f.href}>{f.title}</a>
+            {f.text && <p>{f.text}</p>}
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {latest.length > 0 && (
+    <>
+      <h2>Latest insights</h2>
+      <ul class="plain-list">
+        {latest.map((i) => (
+          <li>
+            <p class="meta"><time datetime={i.data.date.toISOString().slice(0, 10)}>{i.data.date.toISOString().slice(0, 10)}</time></p>
+            <a href={withBase(`insights/${i.id}/`)}>{i.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  <h2>Recent work</h2>
+  {rows.length === 0 ? (
+    <p>No work added yet.</p>
+  ) : (
+    <div class="table-scroll" role="region" aria-label="Recent work table" tabindex="0">
+      <table class="ledger">
+        <caption>Most recently updated notes (up to five)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Note</th>
+            <th scope="col">Course</th>
+            <th scope="col">Topic</th>
+            <th scope="col">Updated</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row"><a href={r.href}>{r.title}</a></th>
+              <td>{r.course}</td>
+              <td>{r.topic}</td>
+              <td class="nowrap">{r.date}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</BaseLayout>
+
+<style>
+  .role { color: var(--ink); font-size: 1.125rem; margin-top: calc(-1 * var(--space-2)); }
+</style>

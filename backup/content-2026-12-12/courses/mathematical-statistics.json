@@ -1,0 +1,20 @@
+{
+  "title": "Mathematical Statistics",
+  "status": "in-progress",
+  "semester": "4th semester",
+  "textbook": {
+    "title": "Introduction to Mathematical Statistics",
+    "author": "Hogg",
+    "edition": "9th ed."
+  },
+  "topics": [
+    "Probability and distributions",
+    "Multivariate distributions",
+    "Some special distributions",
+    "Elementary statistical inference",
+    "Consistency and limiting distributions",
+    "Maximum likelihood methods",
+    "Sufficiency",
+    "Optimal tests of hypotheses"
+  ]
+}

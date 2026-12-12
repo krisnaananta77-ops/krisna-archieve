@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/withBase';
+
+const courses = (await getCollection('courses')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const groups = [
+  { key: 'actuarial', label: 'Actuarial' },
+  { key: 'investment', label: 'Investment' },
+] as const;
+const statusLabel = { planned: 'Planned', 'in-progress': 'In progress', completed: 'Completed' } as const;
+---
+<BaseLayout title="Courses | Krisna's study archive" description="Actuarial and investment courses with their notes and topics.">
+  <h1>Courses</h1>
+  {groups.map((g) => {
+    const list = courses.filter((c) => c.data.category === g.key);
+    return (
+      <section aria-labelledby={`g-${g.key}`}>
+        <h2 id={`g-${g.key}`}>{g.label}</h2>
+        {list.length === 0 ? (
+          <p>No {g.key} courses yet.</p>
+        ) : (
+          <ul class="plain-list">
+            {list.map((c) => (
+              <li>
+                {c.data.code && <span class="meta">{c.data.code} </span>}
+                <a href={withBase(`courses/${c.id}/`)}>{c.data.title}</a>
+                <p class="meta">{statusLabel[c.data.status]}{c.data.semester ? `, ${c.data.semester}` : ''}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    );
+  })}
+</BaseLayout>

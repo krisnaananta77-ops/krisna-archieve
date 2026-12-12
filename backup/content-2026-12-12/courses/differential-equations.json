@@ -1,0 +1,19 @@
+{
+  "title": "Differential Equations",
+  "status": "in-progress",
+  "semester": "4th semester",
+  "textbook": {
+    "title": "A First Course in Differential Equations",
+    "author": "Logan",
+    "edition": "3rd ed."
+  },
+  "topics": [
+    "Introduction to differential equations",
+    "First-order equations",
+    "Second-order linear equations",
+    "The Laplace transform",
+    "Linear systems",
+    "Nonlinear systems and stability",
+    "Numerical approximations"
+  ]
+}

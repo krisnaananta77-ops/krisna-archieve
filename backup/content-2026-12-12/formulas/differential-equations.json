@@ -1,0 +1,256 @@
+{
+  "formulas": [
+    {
+      "id": "separable",
+      "name": "Separable equation",
+      "latex": "\\frac{dy}{dx} = f(x)\\,g(y) \\;\\Longrightarrow\\; \\int \\frac{dy}{g(y)} = \\int f(x)\\,dx",
+      "meaning": "If the right side splits into a function of $x$ times a function of $y$, move all $y$ terms to one side and all $x$ terms to the other, then integrate both sides.",
+      "glossary": [
+        {
+          "symbol": "y",
+          "meaning": "Unknown function of x."
+        },
+        {
+          "symbol": "x",
+          "meaning": "Independent variable."
+        },
+        {
+          "symbol": "\\frac{dy}{dx}",
+          "meaning": "Derivative of y with respect to x."
+        },
+        {
+          "symbol": "f(x)",
+          "meaning": "The part of the right side that depends only on x."
+        },
+        {
+          "symbol": "g(y)",
+          "meaning": "The part of the right side that depends only on y; must not be 0."
+        }
+      ],
+      "topic": "First-order equations"
+    },
+    {
+      "id": "integrating-factor",
+      "name": "Integrating factor (first-order linear)",
+      "latex": "y' + p(t)\\,y = q(t), \\qquad \\mu(t) = e^{\\int p(t)\\,dt}, \\qquad y = \\frac{1}{\\mu(t)}\\left(\\int \\mu(t)\\,q(t)\\,dt + C\\right)",
+      "meaning": "Multiplying a first-order linear equation by $\\mu(t)$ turns the left side into the derivative of $\\mu y$, so the equation can be integrated directly.",
+      "glossary": [
+        {
+          "symbol": "y",
+          "meaning": "Unknown function of t."
+        },
+        {
+          "symbol": "y'",
+          "meaning": "Derivative of y with respect to t."
+        },
+        {
+          "symbol": "t",
+          "meaning": "Independent variable."
+        },
+        {
+          "symbol": "p(t)",
+          "meaning": "Coefficient of y."
+        },
+        {
+          "symbol": "q(t)",
+          "meaning": "Right-hand side (forcing term)."
+        },
+        {
+          "symbol": "\\mu(t)",
+          "meaning": "Integrating factor."
+        },
+        {
+          "symbol": "C",
+          "meaning": "Arbitrary constant fixed by an initial condition."
+        }
+      ],
+      "topic": "First-order equations"
+    },
+    {
+      "id": "characteristic-equation",
+      "name": "Characteristic equation (second-order, constant coefficients)",
+      "latex": "a y'' + b y' + c y = 0 \\;\\Longrightarrow\\; a r^{2} + b r + c = 0, \\qquad r = \\frac{-b \\pm \\sqrt{b^{2}-4ac}}{2a}",
+      "meaning": "Trying $y = e^{rt}$ in the equation gives a quadratic in $r$. Its roots decide the form of the solution.",
+      "glossary": [
+        {
+          "symbol": "y",
+          "meaning": "Unknown function of t."
+        },
+        {
+          "symbol": "y'",
+          "meaning": "First derivative of y."
+        },
+        {
+          "symbol": "y''",
+          "meaning": "Second derivative of y."
+        },
+        {
+          "symbol": "a, b, c",
+          "meaning": "Constant coefficients, with a not 0."
+        },
+        {
+          "symbol": "r",
+          "meaning": "Exponent in the trial solution e^{rt}; a root of the characteristic equation."
+        },
+        {
+          "symbol": "t",
+          "meaning": "Independent variable."
+        }
+      ],
+      "topic": "Second-order linear equations"
+    },
+    {
+      "id": "general-solution-real-roots",
+      "name": "General solution, distinct real roots",
+      "latex": "y(t) = c_1 e^{r_1 t} + c_2 e^{r_2 t}",
+      "meaning": "When the characteristic equation has two different real roots, every solution is a combination of the two exponentials.",
+      "glossary": [
+        {
+          "symbol": "y(t)",
+          "meaning": "General solution."
+        },
+        {
+          "symbol": "c_1, c_2",
+          "meaning": "Arbitrary constants fixed by initial conditions."
+        },
+        {
+          "symbol": "r_1, r_2",
+          "meaning": "The two distinct real roots of the characteristic equation."
+        },
+        {
+          "symbol": "t",
+          "meaning": "Independent variable."
+        }
+      ],
+      "topic": "Second-order linear equations"
+    },
+    {
+      "id": "laplace-definition",
+      "name": "Laplace transform",
+      "latex": "F(s) = \\mathcal{L}\\{f(t)\\} = \\int_{0}^{\\infty} e^{-st} f(t)\\,dt",
+      "meaning": "Turns a function of time $t$ into a function of $s$. It converts differential equations into algebra.",
+      "glossary": [
+        {
+          "symbol": "F(s)",
+          "meaning": "Laplace transform of f."
+        },
+        {
+          "symbol": "\\mathcal{L}\\{\\cdot\\}",
+          "meaning": "The Laplace transform operator."
+        },
+        {
+          "symbol": "f(t)",
+          "meaning": "Function of time, defined for t >= 0."
+        },
+        {
+          "symbol": "s",
+          "meaning": "Transform variable."
+        },
+        {
+          "symbol": "t",
+          "meaning": "Time."
+        }
+      ],
+      "topic": "The Laplace transform"
+    },
+    {
+      "id": "laplace-pairs-basic",
+      "name": "Laplace pairs: exponential and power",
+      "latex": "\\mathcal{L}\\{e^{at}\\} = \\frac{1}{s-a}, \\qquad \\mathcal{L}\\{t^{n}\\} = \\frac{n!}{s^{n+1}}",
+      "meaning": "Two standard pairs, valid for $s > a$ in the first and $s > 0$ in the second ($n$ a non-negative integer).",
+      "glossary": [
+        {
+          "symbol": "\\mathcal{L}\\{\\cdot\\}",
+          "meaning": "The Laplace transform operator."
+        },
+        {
+          "symbol": "e^{at}",
+          "meaning": "Exponential function with constant rate a."
+        },
+        {
+          "symbol": "a",
+          "meaning": "Constant."
+        },
+        {
+          "symbol": "s",
+          "meaning": "Transform variable."
+        },
+        {
+          "symbol": "t^{n}",
+          "meaning": "Power function."
+        },
+        {
+          "symbol": "n",
+          "meaning": "Non-negative integer."
+        },
+        {
+          "symbol": "n!",
+          "meaning": "n factorial."
+        },
+        {
+          "symbol": "t",
+          "meaning": "Independent variable (time) of the original function."
+        }
+      ],
+      "topic": "The Laplace transform"
+    },
+    {
+      "id": "laplace-pairs-trig",
+      "name": "Laplace pairs: sine and cosine",
+      "latex": "\\mathcal{L}\\{\\sin \\omega t\\} = \\frac{\\omega}{s^{2}+\\omega^{2}}, \\qquad \\mathcal{L}\\{\\cos \\omega t\\} = \\frac{s}{s^{2}+\\omega^{2}}",
+      "meaning": "Standard transforms of sine and cosine with angular frequency $\\omega$, valid for $s > 0$.",
+      "glossary": [
+        {
+          "symbol": "\\mathcal{L}\\{\\cdot\\}",
+          "meaning": "The Laplace transform operator."
+        },
+        {
+          "symbol": "\\omega",
+          "meaning": "Angular frequency."
+        },
+        {
+          "symbol": "t",
+          "meaning": "Time."
+        },
+        {
+          "symbol": "s",
+          "meaning": "Transform variable."
+        }
+      ],
+      "topic": "The Laplace transform"
+    },
+    {
+      "id": "laplace-derivative",
+      "name": "Laplace transform of a derivative",
+      "latex": "\\mathcal{L}\\{y'\\} = s\\,Y(s) - y(0)",
+      "meaning": "The transform of a derivative replaces differentiation by multiplication by $s$ and brings in the initial value. This is what turns an initial value problem into algebra.",
+      "glossary": [
+        {
+          "symbol": "y",
+          "meaning": "Unknown function of t."
+        },
+        {
+          "symbol": "y'",
+          "meaning": "Derivative of y."
+        },
+        {
+          "symbol": "Y(s)",
+          "meaning": "Laplace transform of y."
+        },
+        {
+          "symbol": "s",
+          "meaning": "Transform variable."
+        },
+        {
+          "symbol": "y(0)",
+          "meaning": "Initial value of y at t = 0."
+        },
+        {
+          "symbol": "\\mathcal{L}\\{\\cdot\\}",
+          "meaning": "The Laplace transform operator."
+        }
+      ],
+      "topic": "The Laplace transform"
+    }
+  ]
+}

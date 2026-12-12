@@ -1,0 +1,17 @@
+@media print {
+  :root, :root[data-theme="dark"] {
+    --paper: #fff; --ink: #000; --muted: #000; --rule: #000;
+    --accent: #000; --review: #000;
+  }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .skip-link, header nav, .menu-button, .site-menu, .site-map, .theme-toggle, .print-button, .no-print,
+  .sheet-index, footer .site-links { display: none !important; }
+  main, .shell { max-width: none; padding: 0; }
+  .formula-block, .formula-glossary { break-inside: avoid; page-break-inside: avoid; }
+  h2, h3 { break-after: avoid; page-break-after: avoid; }
+  a { color: #000; text-decoration: underline; }
+  a[href^="http"]::after, a[href^="/"]::after { content: " (" attr(href) ")"; font-size: 0.875em; }
+  a[href^="#"]::after { content: ""; }
+  a.site-name::after { content: ""; }
+  .formula-scroll, .katex-display { overflow: visible; }
+}

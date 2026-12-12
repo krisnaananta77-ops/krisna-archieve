@@ -1,0 +1,19 @@
+{
+  "field": "Investment Banking",
+  "order": 4,
+  "why": "TODO(Krisna): why you are interested in investment banking",
+  "requiredSkills": [
+    "Financial statement analysis",
+    "Valuation (DCF, comparables, precedent transactions)",
+    "Financial modelling in Excel",
+    "Accounting fundamentals",
+    "Attention to detail under time pressure"
+  ],
+  "evidence": [],
+  "gaps": [
+    "TODO(Krisna): your current gaps for investment banking"
+  ],
+  "nextActions": [
+    "TODO(Krisna): first IB evidence item and date"
+  ]
+}

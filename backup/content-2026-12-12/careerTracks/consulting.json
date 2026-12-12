@@ -1,0 +1,19 @@
+{
+  "field": "Consulting",
+  "order": 3,
+  "why": "TODO(Krisna): why you are interested in consulting",
+  "requiredSkills": [
+    "Structured problem solving",
+    "Quantitative analysis",
+    "Excel and slide presentation",
+    "Clear written and spoken communication",
+    "Teamwork and case interview practice"
+  ],
+  "evidence": [],
+  "gaps": [
+    "TODO(Krisna): your current gaps for consulting"
+  ],
+  "nextActions": [
+    "TODO(Krisna): first consulting evidence item and date"
+  ]
+}

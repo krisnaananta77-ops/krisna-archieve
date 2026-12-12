@@ -1,0 +1,20 @@
+{
+  "title": "Life Insurance 1",
+  "status": "in-progress",
+  "semester": "4th semester",
+  "textbook": {
+    "title": "ACTEX Study Manual for SOA Exam MLC",
+    "author": "Johnny Li",
+    "edition": "2013 ed."
+  },
+  "topics": [
+    "Survival models",
+    "Life tables",
+    "Life insurance (discrete and continuous)",
+    "Life annuities",
+    "Benefit premiums",
+    "Benefit reserves",
+    "Multiple decrement models",
+    "Multiple life models"
+  ]
+}

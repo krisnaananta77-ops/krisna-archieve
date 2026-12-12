@@ -1,0 +1,20 @@
+{
+  "name": "krisna-archieve",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource/public-sans": "^5.3.1",
+    "@fontsource/stix-two-text": "^5.3.1",
+    "astro": "^6.4.8",
+    "katex": "^0.19.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  }
+}

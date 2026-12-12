@@ -1,0 +1,21 @@
+{
+  "name": "Krisna",
+  "bio": "TODO(Krisna): short bio (2 to 3 sentences)",
+  "currentSemester": "4th semester",
+  "featured": [
+    {
+      "type": "project",
+      "ref": "lsip-equity-research"
+    },
+    {
+      "type": "course",
+      "ref": "life-insurance-1"
+    },
+    {
+      "type": "careerTrack",
+      "ref": "equity-research"
+    }
+  ],
+  "cvUrl": "cv.pdf",
+  "linkedinUrl": "https://www.linkedin.com/in/krisnaananta"
+}

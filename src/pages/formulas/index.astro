@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/withBase';
+
+const sheets = (await getCollection('formulaSheets')).sort(
+  (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
+);
+const courses = await getCollection('courses');
+const courseTitle = (id?: string) => courses.find((c) => c.id === id)?.data.title;
+const groups = [
+  { key: 'actuarial', label: 'Actuarial' },
+  { key: 'investment', label: 'Investment' },
+] as const;
+---
+<BaseLayout title="Formula Sheets | Krisna's study archive" description="Formula sheets as PDFs.">
+  <h1>Formula Sheets</h1>
+  {sheets.length === 0 ? (
+    <p>No formula sheets yet.</p>
+  ) : (
+    groups.map((g) => {
+      const list = sheets.filter((s) => s.data.category === g.key);
+      return list.length === 0 ? null : (
+        <section aria-labelledby={`g-${g.key}`}>
+          <h2 id={`g-${g.key}`}>{g.label}</h2>
+          <ul class="sheet-grid">
+            {list.map((s) => {
+              const ct = courseTitle(s.data.course?.id);
+              return (
+                <li class="sheet-card">
+                  {s.data.cover ? (
+                    <img src={withBase(s.data.cover)} alt="" loading="lazy" />
+                  ) : (
+                    <div class="cover-plain" aria-hidden="true">{s.data.code ?? s.data.title}</div>
+                  )}
+                  {s.data.code && <p class="sheet-code">{s.data.code}</p>}
+                  <h3>{s.data.title}</h3>
+                  <a class="button sheet-open" href={withBase(s.data.pdf)}>
+                    Open review sheet<span class="visually-hidden"> (PDF, {s.data.title})</span>
+                  </a>
+                  {s.data.course && ct && (
+                    <p class="sheet-course">
+                      <a href={withBase(`courses/${s.data.course.id}/`)}>Course: {ct}</a>
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      );
+    })
+  )}
+</BaseLayout>
+
+<style>
+  .sheet-grid {
+    list-style: none; margin: 0 0 var(--space-5); padding: 0;
+    display: grid; grid-template-columns: 1fr; gap: var(--space-5);
+  }
+  @media (min-width: 560px) { .sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .sheet-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .sheet-card {
+    display: flex; flex-direction: column; min-width: 0;
+    border: 1px solid var(--rule); border-radius: var(--radius);
+    padding: var(--space-4);
+  }
+  .sheet-card img, .cover-plain {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
+    border: 1px solid var(--rule); margin-bottom: var(--space-3);
+  }
+  .cover-plain {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-family: var(--font-head); font-size: 2rem; font-weight: 600; padding: var(--space-3);
+    overflow-wrap: anywhere;
+  }
+  .sheet-code { margin: 0; color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+  .sheet-card h3 { margin: var(--space-1) 0 var(--space-4); flex: 1; }
+  .sheet-open {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    width: 100%; color: var(--ink); text-decoration: none;
+  }
+  .sheet-course { margin: var(--space-2) 0 0; font-size: 0.875rem; }
+  .sheet-course a { display: inline-flex; align-items: center; min-height: 44px; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+</style>

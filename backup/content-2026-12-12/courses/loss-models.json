@@ -1,0 +1,20 @@
+{
+  "title": "Loss Models",
+  "status": "in-progress",
+  "semester": "4th semester",
+  "textbook": {
+    "title": "Loss Models: From Data to Decisions",
+    "author": "Klugman",
+    "edition": "5th ed."
+  },
+  "topics": [
+    "Basic distributional quantities",
+    "Classes of distributions",
+    "Frequency distributions",
+    "Coverage modifications",
+    "Aggregate loss models",
+    "Credibility",
+    "Empirical estimation",
+    "Parametric estimation"
+  ]
+}

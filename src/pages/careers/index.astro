@@ -1,0 +1,66 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/withBase';
+
+const tracks = (await getCollection('careerTracks')).sort((a, b) => a.data.order - b.data.order);
+
+const sections = await Promise.all(
+  tracks.map(async (t) => {
+    const evidence = await Promise.all(
+      t.data.evidence.map(async (e) => {
+        if (e.projectRef) {
+          const proj = await getEntry(e.projectRef);
+          if (!proj) throw new Error(`Career track "${t.id}" evidence "${e.label}" references missing project "${e.projectRef.id}"`);
+          return { label: e.label, href: withBase(`projects/${proj.id}/`), external: false };
+        }
+        return { label: e.label, href: e.url as string, external: true };
+      }),
+    );
+    return { track: t, evidence };
+  }),
+);
+---
+<BaseLayout title="Career Tracks | Krisna's study archive" description="Career fields I am working toward, with evidence, gaps and next actions.">
+  <h1>Career Tracks</h1>
+  {sections.length === 0 ? (
+    <p>No career tracks yet.</p>
+  ) : (
+    <>
+      <p>{sections.length} fields I am working toward.</p>
+      <nav aria-label="Career tracks">
+        <ul class="plain-list inline-list">
+          {sections.map(({ track }) => <li><a href={`#${track.id}`}>{track.data.field}</a></li>)}
+        </ul>
+      </nav>
+    </>
+  )}
+
+  {sections.map(({ track, evidence }) => (
+    <section id={track.id} class="entry" aria-labelledby={`${track.id}-h`}>
+      <h2 id={`${track.id}-h`}>{track.data.field}</h2>
+      <dl class="fields">
+        <dt>Why I am interested</dt>
+        <dd><p>{track.data.why}</p></dd>
+        <dt>Required skills</dt>
+        <dd>{track.data.requiredSkills.length ? <ul>{track.data.requiredSkills.map((s) => <li>{s}</li>)}</ul> : <p>None listed.</p>}</dd>
+        <dt>My current evidence</dt>
+        <dd>
+          {evidence.length ? (
+            <ul>
+              {evidence.map((e) => (
+                <li><a href={e.href} {...(e.external ? { rel: 'noopener' } : {})}>{e.label}</a></li>
+              ))}
+            </ul>
+          ) : (
+            <p>No evidence yet.</p>
+          )}
+        </dd>
+        <dt>My skill gaps</dt>
+        <dd>{track.data.gaps.length ? <ul>{track.data.gaps.map((g) => <li>{g}</li>)}</ul> : <p>No gaps listed yet.</p>}</dd>
+        <dt>Next actions</dt>
+        <dd>{track.data.nextActions.length ? <ul>{track.data.nextActions.map((a) => <li>{a}</li>)}</ul> : <p>No next actions yet.</p>}</dd>
+      </dl>
+    </section>
+  ))}
+</BaseLayout>

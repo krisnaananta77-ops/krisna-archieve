@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/withBase';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  const courses = await getCollection('courses');
+  return notes.map((note) => ({
+    params: { id: note.id },
+    props: { note, course: courses.find((c) => c.id === note.data.course.id)! },
+  }));
+}
+const { note, course } = Astro.props;
+const { Content } = await render(note);
+const d = note.data.updated.toISOString().slice(0, 10);
+---
+<BaseLayout title={`${note.data.title} | Krisna's study archive`} description={note.data.summary} math>
+  <p class="backlink"><a href={withBase(`courses/${course.id}/`)}>{course.data.title}</a></p>
+  <h1>{note.data.title}</h1>
+  <p class="meta">Updated <time datetime={d}>{d}</time></p>
+  <div class="prose note-body"><Content /></div>
+</BaseLayout>
